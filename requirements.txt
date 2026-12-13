@@ -1,0 +1,2 @@
+# Core pipeline and semantic evaluator use Python 3.10+ standard library only.
+pytest>=9.0.0

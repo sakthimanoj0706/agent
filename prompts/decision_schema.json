@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CampaignDecision",
+  "type": "object",
+  "properties": {
+    "case_id": { "type": "string" },
+    "selected_plan_id": { "type": "string" },
+    "action": { "type": "string", "enum": ["fund", "hold", "test"] },
+    "evidence_source_ids": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "type": "string" }
+    },
+    "reasoning": { "type": "string" },
+    "creative_element": { "type": "string" },
+    "creative_change": { "type": "string" },
+    "experiment": {
+      "type": "object",
+      "properties": {
+        "change": { "type": "string" },
+        "held_fixed": { "type": "string" },
+        "primary_rule": { "type": "string" },
+        "secondary_rule": { "type": "string" }
+      },
+      "required": ["change", "held_fixed", "primary_rule", "secondary_rule"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["selected_plan_id", "action", "evidence_source_ids", "reasoning"],
+  "additionalProperties": false
+}
